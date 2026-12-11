@@ -50,6 +50,37 @@ jobs:
         with:
           path: ./dist
 
+  # Åpner alle notatbøkene i en nettleser og kjører cellene.
+  # Siden publiseres uansett. En rød test betyr at minst én celle gir feil.
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hent repoet
+        uses: actions/checkout@v4
+
+      - name: Hent den bygde siden
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: artefakt
+
+      - name: Pakk ut
+        run: mkdir dist && tar -xf artefakt/artifact.tar -C dist
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installer nettleser for testing
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Kjør alle notatbøkene
+        run: python scripts/test_notatboker.py --side dist --innhold content
+
   deploy:
     needs: build
     permissions:

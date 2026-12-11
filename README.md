@@ -20,7 +20,9 @@ Ferdig installert: numpy, scipy, matplotlib, pandas, sympy, ipywidgets, RDKit og
 2. Velg **Add file → Upload files** og dra inn .ipynb-filen.
 3. Trykk **Commit changes**.
 
-GitHub bygger siden på nytt automatisk. Følg med under fanen **Actions**. Når det står en grønn hake, er den nye notatboken ute.
+GitHub bygger siden på nytt automatisk. Følg med under fanen **Actions**. Når jobben **deploy** har grønn hake, er den nye notatboken ute.
+
+Samtidig kjører jobben **test** alle notatbøkene i en nettleser. Blir den rød, gir minst én celle feil. Klikk på jobben og se under «Kjør alle notatbøkene» for å finne hvilken. Siden publiseres uansett, så en rød test stopper ikke elevene. Oppgaveceller som elevene skal fylle ut, gir ingen feil så lenge de bare inneholder kommentarer.
 
 Forsiden lages automatisk:
 
@@ -79,6 +81,7 @@ Hvis bygget feiler etter at du har lagt til en pakke, finnes den sannsynligvis i
 | `environment.yml` | Python-pakkene elevene får i nettleseren |
 | `forside.json` | Tekstene på forsiden |
 | `scripts/lag_forside.py` | Lager forsiden ut fra notatbøkene i `content` |
+| `scripts/test_notatboker.py` | Kjører alle notatbøkene i en nettleser og melder fra om feil |
 | `jupyter-lite.json`, `overrides.json` | Innstillinger for JupyterLite (navn, linjenumre i kodeceller) |
 | `.github/build-environment.yml` | Verktøyene som bygger siden (ikke det elevene får) |
 | `.github/workflows/deploy.yml` | Bygger og publiserer siden ved hver endring |
