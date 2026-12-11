@@ -18,9 +18,10 @@ dependencies:
   - scipy
   - matplotlib
   - pandas
-  - openpyxl
+  - et_xmlfile        # trengs av openpyxl
   - sympy
   - ipywidgets
   - rdkit
   - pip:
     - py3Dmol
+    - openpyxl>=3.1.5   # Excel-filer. Nyere enn versjonen på conda-forge
