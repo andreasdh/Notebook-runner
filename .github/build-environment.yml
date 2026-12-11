@@ -1,5 +1,4 @@
 # Verktøyene GitHub Actions bruker for å bygge nettsiden.
-# Disse er ikke det elevene får. Elevenes pakker står i environment.yml.
 name: build-env
 channels:
   - conda-forge

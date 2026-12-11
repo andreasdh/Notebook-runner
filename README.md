@@ -2,11 +2,11 @@
 
 **Elevlenke: <https://andreasdh.github.io/Notebook-runner/>**
 
-Dette er en JupyterLite-side der Python kjører rett i nettleseren til eleven. Elevene trenger ingen installasjon, ingen konto og ingen innlogging. Det finnes ingen server som kjører koden. Nettstedet er bare statiske filer på GitHub Pages, og Python lastes ned og kjøres i nettleseren med WebAssembly.
+Dette er en JupyterLite-side der Python kjører rett i nettleseren til eleven. Det finnes ingen server som kjører koden. Nettstedet er bare statiske filer på GitHub Pages, og Python lastes ned og kjøres i nettleseren med WebAssembly.
 
 Ferdig installert: numpy, scipy, matplotlib, pandas (med Excel-støtte), sympy, ipywidgets, RDKit og py3Dmol.
 
-## For elever
+## Brukerveiledning for elever
 
 1. Åpne lenken over og klikk på en notatbok.
 2. Klikk i en kodecelle og trykk **Shift + Enter** for å kjøre den.
