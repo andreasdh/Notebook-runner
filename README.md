@@ -29,7 +29,8 @@ Forsiden lages automatisk:
 - Første overskrift (`# ...`) i notatboken blir tittelen på forsiden.
 - Første avsnitt under overskriften blir beskrivelsen.
 - Notatbøkene sorteres etter filnavn. Start filnavnene med tall (`05_...`) for å styre rekkefølgen.
-- Undermapper blir egne seksjoner. Navnet på seksjonen settes i [`forside.json`](forside.json). Der endrer du også tittelen og undertittelen på forsiden.
+- Forsiden har tre seksjoner. Notatbøker som ligger rett i `content`, kommer under **Kjemiske beregninger**. Notatbøker i [`content/eksperimenter`](content/eksperimenter) kommer under **Eksperimenter**, og de i `content/laerer` under **For lærere**. Last opp notatboken til riktig mappe for å få den i riktig seksjon.
+- Lager du en ny undermappe, blir den en ny seksjon. Navnet på seksjonen settes i [`forside.json`](forside.json). Der endrer du også tittelen og undertittelen på forsiden.
 
 Notatbøker laget i vanlig Jupyter fungerer som de er. Du trenger ikke endre kjernen.
 
@@ -41,9 +42,15 @@ Elevene laster opp sin egen fil via *Alle filer → Upload* på forsiden. Filen 
 
 Direkte lenke: <https://andreasdh.github.io/Notebook-runner/notebooks/index.html?path=tom_notatbok.ipynb>
 
+### Titrering med egne målinger
+
+[`eksperimenter/titrering.ipynb`](content/eksperimenter/titrering.ipynb) er laget for å analysere en titrering klassen har gjort selv. Elevene skriver inn konsentrasjonen av natronluten, volumet av syren, en liste med endepunkter (én verdi per parallell) og eventuelt lister med volum og målt pH. Notatboken regner ut gjennomsnittlig endepunkt, standardavvik og konsentrasjonen av syren, tegner titrerkurven og finner det bratteste punktet på kurven. Tallene som står der, er eksempeltall som elevene bytter ut.
+
+Direkte lenke: <https://andreasdh.github.io/Notebook-runner/notebooks/index.html?path=eksperimenter/titrering.ipynb>
+
 ### Datafiler
 
-Legg datafiler i [`content/data`](content/data). En notatbok i `content` leser dem med en relativ sti, for eksempel `pd.read_csv("data/minfil.csv")`. Se [`03_reaksjonsfart.ipynb`](content/03_reaksjonsfart.ipynb).
+Legg datafiler i [`content/data`](content/data). En notatbok i `content` leser dem med en relativ sti, for eksempel `pd.read_csv("data/minfil.csv")`. En notatbok i en undermappe, som `eksperimenter`, må gå én mappe opp først: `pd.read_csv("../data/minfil.csv")`. Se [`03_reaksjonsfart.ipynb`](content/03_reaksjonsfart.ipynb).
 
 ### Lenke rett til én notatbok
 

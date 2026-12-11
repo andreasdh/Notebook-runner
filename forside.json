@@ -2,8 +2,11 @@
   "tittel": "Kjemi med Python",
   "undertittel": "Jupyter-notatbøker som kjører rett i nettleseren. Ingen installasjon og ingen innlogging.",
   "mapper": {
-    "": "Notatbøker",
+    "": "Kjemiske beregninger",
+    "eksperimenter": "Eksperimenter",
     "laerer": "For lærere"
   },
-  "skjul_mapper": ["data"]
+  "skjul_mapper": [
+    "data"
+  ]
 }
