@@ -66,7 +66,7 @@ Hvis bygget feiler etter at du har lagt til en pakke, finnes den sannsynligvis i
 
 - **Lagring.** Filene elevene endrer, lagres i nettleserens lokale lagring (IndexedDB). De følger ikke med til en annen maskin eller en annen nettleser, og de forsvinner hvis nettleserdata slettes eller eleven bruker privat vindu. Be elevene laste ned notatboken på slutten av økten.
 - **Når du oppdaterer en notatbok.** En elev som allerede har åpnet og lagret notatboken, ser sin egen lagrede kopi. Eleven får den nye versjonen ved å slette kopien sin under *Alle filer* på forsiden. Lager du en ny versjon midt i et opplegg, er det tryggest å gi den et nytt filnavn.
-- **Første oppstart tar tid.** Python og alle pakkene lastes ned første gang. Etterpå ligger de i nettleserens hurtigbuffer. Hvis en hel klasse åpner siden samtidig på samme nett, kan det gå tregt. La elevene åpne lenken helt i starten av timen.
+- **Første oppstart tar tid.** Python og alle pakkene er omtrent 70 MB, og alt lastes ned første gang en notatbok åpnes. De største er Python selv (ca. 22 MB), SciPy (ca. 10 MB), RDKit (ca. 8 MB) og matplotlib (ca. 7 MB). Etterpå ligger filene i nettleserens hurtigbuffer, og neste notatbok starter på noen sekunder. Hvis en hel klasse åpner siden samtidig på samme nett, kan det gå tregt. La elevene åpne lenken helt i starten av timen.
 - **Ytelse.** Python i nettleseren er tregere enn på en vanlig installasjon. For beregninger på vgs-nivå merkes det sjelden.
 - **Internett fra Python.** Kode som henter data fra nettet (for eksempel PubChemPy) virker som regel ikke, fordi nettleseren ikke gir Python vanlig nettverkstilgang.
 - **3D-visning.** py3Dmol henter visningsprogrammet 3Dmol.js fra et åpent CDN. Det krever internett, men ingen innlogging.
