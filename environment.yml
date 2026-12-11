@@ -18,6 +18,7 @@ dependencies:
   - scipy
   - matplotlib
   - pandas
+  - openpyxl
   - sympy
   - ipywidgets
   - rdkit

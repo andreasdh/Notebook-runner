@@ -4,7 +4,7 @@
 
 Dette er en JupyterLite-side der Python kjører rett i nettleseren til eleven. Elevene trenger ingen installasjon, ingen konto og ingen innlogging. Det finnes ingen server som kjører koden. Nettstedet er bare statiske filer på GitHub Pages, og Python lastes ned og kjøres i nettleseren med WebAssembly.
 
-Ferdig installert: numpy, scipy, matplotlib, pandas, sympy, ipywidgets, RDKit og py3Dmol.
+Ferdig installert: numpy, scipy, matplotlib, pandas (med Excel-støtte), sympy, ipywidgets, RDKit og py3Dmol.
 
 ## For elever
 
@@ -32,6 +32,14 @@ Forsiden lages automatisk:
 - Undermapper blir egne seksjoner. Navnet på seksjonen settes i [`forside.json`](forside.json). Der endrer du også tittelen og undertittelen på forsiden.
 
 Notatbøker laget i vanlig Jupyter fungerer som de er. Du trenger ikke endre kjernen.
+
+### Tom notatbok til egne data
+
+[`tom_notatbok.ipynb`](content/tom_notatbok.ipynb) er en tom notatbok der elevene kan analysere egne måledata. Den har bibliotekene importert og nyttige kodebiter nederst: lese CSV fra norsk Excel (semikolon og desimalkomma), lese Excel-filer, plotte, tilpasse en rett linje og regne gjennomsnitt og standardavvik.
+
+Elevene laster opp sin egen fil via *Alle filer → Upload* på forsiden. Filen havner i samme mappe som den tomme notatboken, så den leses med bare filnavnet, for eksempel `pd.read_csv("malinger.csv", sep=";", decimal=",")`. Elevene bør bruke **File → Save Notebook As…** først, slik at den tomme notatboken blir liggende urørt.
+
+Direkte lenke: <https://andreasdh.github.io/Notebook-runner/notebooks/index.html?path=tom_notatbok.ipynb>
 
 ### Datafiler
 
