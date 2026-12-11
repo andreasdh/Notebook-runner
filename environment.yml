@@ -1,0 +1,25 @@
+# Pakkene elevene får i nettleseren.
+#
+# Pakker fra emscripten-forge (kompilert for nettleseren) og conda-forge
+# (rene Python-pakker) legges under "dependencies".
+# Rene Python-pakker som bare finnes på PyPI, legges under "pip".
+# Se README.md for hvordan du legger til flere.
+#
+# Hver pakke gjør første oppstart litt tregere, fordi alt lastes ned
+# til nettleseren når kjernen starter.
+
+name: kjemi
+channels:
+  - https://prefix.dev/emscripten-forge/6x
+  - https://prefix.dev/conda-forge
+dependencies:
+  - xeus-python
+  - numpy
+  - scipy
+  - matplotlib
+  - pandas
+  - sympy
+  - ipywidgets
+  - rdkit
+  - pip:
+    - py3Dmol

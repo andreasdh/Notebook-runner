@@ -1,0 +1,104 @@
+# Notebook-runner: Jupyter i nettleseren
+
+**Elevlenke: <https://andreasdh.github.io/Notebook-runner/>**
+
+Dette er en JupyterLite-side der Python kjører rett i nettleseren til eleven. Elevene trenger ingen installasjon, ingen konto og ingen innlogging. Det finnes ingen server som kjører koden. Nettstedet er bare statiske filer på GitHub Pages, og Python lastes ned og kjøres i nettleseren med WebAssembly.
+
+Ferdig installert: numpy, scipy, matplotlib, pandas, sympy, ipywidgets, RDKit og py3Dmol.
+
+## For elever
+
+1. Åpne lenken over og klikk på en notatbok.
+2. Klikk i en kodecelle og trykk **Shift + Enter** for å kjøre den.
+3. **Last ned arbeidet før du går:** File → Download. Det du gjør, lagres bare i nettleseren på maskinen du sitter på.
+
+## For lærere
+
+### Legge til en notatbok
+
+1. Gå til mappen [`content`](content) her på GitHub.
+2. Velg **Add file → Upload files** og dra inn .ipynb-filen.
+3. Trykk **Commit changes**.
+
+GitHub bygger siden på nytt automatisk. Følg med under fanen **Actions**. Når det står en grønn hake, er den nye notatboken ute.
+
+Forsiden lages automatisk:
+
+- Første overskrift (`# ...`) i notatboken blir tittelen på forsiden.
+- Første avsnitt under overskriften blir beskrivelsen.
+- Notatbøkene sorteres etter filnavn. Start filnavnene med tall (`05_...`) for å styre rekkefølgen.
+- Undermapper blir egne seksjoner. Navnet på seksjonen settes i [`forside.json`](forside.json). Der endrer du også tittelen og undertittelen på forsiden.
+
+Notatbøker laget i vanlig Jupyter fungerer som de er. Du trenger ikke endre kjernen.
+
+### Datafiler
+
+Legg datafiler i [`content/data`](content/data). En notatbok i `content` leser dem med en relativ sti, for eksempel `pd.read_csv("data/minfil.csv")`. Se [`03_reaksjonsfart.ipynb`](content/03_reaksjonsfart.ipynb).
+
+### Lenke rett til én notatbok
+
+Bytt ut filnavnet på slutten:
+
+```
+https://andreasdh.github.io/Notebook-runner/notebooks/index.html?path=02_titrerkurve.ipynb
+```
+
+For en notatbok i en undermappe: `?path=laerer/test_av_pakker.ipynb`.
+
+### Test før timen
+
+Åpne **Test at alt virker** (`content/laerer/test_av_pakker.ipynb`) og kjør alle cellene. Hver celle skal skrive OK.
+
+### Legge til flere Python-pakker
+
+Pakkene står i [`environment.yml`](environment.yml).
+
+- **Pakker som er kompilert for nettleseren** (de fleste vitenskapelige pakker) må finnes i kanalen [emscripten-forge 6x](https://prefix.dev/channels/@emscripten-forge/6x). Rene Python-pakker fra [conda-forge](https://conda-forge.org/packages/) fungerer også. Legg dem til under `dependencies`.
+- **Rene Python-pakker som bare finnes på PyPI** legges under `pip:`. Pip-pakkenes avhengigheter installeres ikke automatisk, så de må stå under `dependencies`.
+
+Hver pakke gjør at elevene må laste ned mer første gang de åpner en notatbok. Loggen fra bygget på GitHub (Actions → siste kjøring → build → «Vis hvor mye elevene må laste ned») viser hvor stor siden er.
+
+Hvis bygget feiler etter at du har lagt til en pakke, finnes den sannsynligvis ikke for nettleseren. Fjern den igjen.
+
+## Begrensninger og ting å vite
+
+- **Lagring.** Filene elevene endrer, lagres i nettleserens lokale lagring (IndexedDB). De følger ikke med til en annen maskin eller en annen nettleser, og de forsvinner hvis nettleserdata slettes eller eleven bruker privat vindu. Be elevene laste ned notatboken på slutten av økten.
+- **Når du oppdaterer en notatbok.** En elev som allerede har åpnet og lagret notatboken, ser sin egen lagrede kopi. Eleven får den nye versjonen ved å slette kopien sin under *Alle filer* på forsiden. Lager du en ny versjon midt i et opplegg, er det tryggest å gi den et nytt filnavn.
+- **Første oppstart tar tid.** Python og alle pakkene lastes ned første gang. Etterpå ligger de i nettleserens hurtigbuffer. Hvis en hel klasse åpner siden samtidig på samme nett, kan det gå tregt. La elevene åpne lenken helt i starten av timen.
+- **Ytelse.** Python i nettleseren er tregere enn på en vanlig installasjon. For beregninger på vgs-nivå merkes det sjelden.
+- **Internett fra Python.** Kode som henter data fra nettet (for eksempel PubChemPy) virker som regel ikke, fordi nettleseren ikke gir Python vanlig nettverkstilgang.
+- **3D-visning.** py3Dmol henter visningsprogrammet 3Dmol.js fra et åpent CDN. Det krever internett, men ingen innlogging.
+- **Nettlesere.** Nyere versjoner av Chrome, Edge, Firefox og Safari fungerer. Det går på iPad, men det er tungvint å skrive kode der.
+- **Personvern.** Koden og filene elevene lager, blir i nettleseren og sendes ikke til noen server. GitHub Pages leverer bare de statiske filene, og GitHub registrerer IP-adresser slik alle nettsteder gjør.
+
+## Slik er det bygget
+
+| Fil | Hva den gjør |
+|---|---|
+| `content/` | Notatbøkene og datafilene elevene ser |
+| `environment.yml` | Python-pakkene elevene får i nettleseren |
+| `forside.json` | Tekstene på forsiden |
+| `scripts/lag_forside.py` | Lager forsiden ut fra notatbøkene i `content` |
+| `jupyter-lite.json`, `overrides.json` | Innstillinger for JupyterLite (navn, linjenumre i kodeceller) |
+| `.github/build-environment.yml` | Verktøyene som bygger siden (ikke det elevene får) |
+| `.github/workflows/deploy.yml` | Bygger og publiserer siden ved hver endring |
+
+Siden bygges med [JupyterLite](https://jupyterlite.readthedocs.io/) og Python-kjernen [xeus-python](https://github.com/jupyter-xeus/xeus-python) via [jupyterlite-xeus](https://jupyterlite-xeus.readthedocs.io/). Oppsettet bygger på malen [jupyterlite/xeus-lite-demo](https://github.com/jupyterlite/xeus-lite-demo) (BSD-3-Clause).
+
+### Bygge lokalt (valgfritt)
+
+Krever [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html).
+
+```bash
+micromamba create -f .github/build-environment.yml
+micromamba activate build-env
+jupyter lite build --contents content --output-dir dist
+python scripts/lag_forside.py --innhold content --ut dist
+cd dist && python -m http.server
+```
+
+Åpne <http://localhost:8000>.
+
+### Første gangs oppsett av repoet
+
+GitHub Pages må være satt opp til å publisere fra GitHub Actions: **Settings → Pages → Source: GitHub Actions**.

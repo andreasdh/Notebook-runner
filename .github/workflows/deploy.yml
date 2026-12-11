@@ -1,0 +1,65 @@
+name: Bygg og publiser
+
+# Kjører hver gang noe endres på main, og kan startes for hånd fra Actions-fanen.
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hent repoet
+        uses: actions/checkout@v4
+
+      - name: Installer byggeverktøy
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: .github/build-environment.yml
+          cache-environment: true
+
+      - name: Bygg JupyterLite-siden
+        shell: bash -l {0}
+        run: |
+          jupyter lite build --contents content --output-dir dist
+
+      - name: Lag forsiden
+        shell: bash -l {0}
+        run: |
+          python scripts/lag_forside.py --innhold content --ut dist
+
+      - name: Vis hvor mye elevene må laste ned
+        shell: bash -l {0}
+        run: |
+          echo "Totalt:"
+          du -sh dist
+          echo "Største pakker:"
+          find dist/xeus -type f -size +500k -exec du -h {} + | sort -h | tail -20
+
+      - name: Last opp nettsiden
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publiser på GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

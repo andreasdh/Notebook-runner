@@ -1,0 +1,9 @@
+{
+  "tittel": "Kjemi med Python",
+  "undertittel": "Jupyter-notatbøker som kjører rett i nettleseren. Ingen installasjon og ingen innlogging.",
+  "mapper": {
+    "": "Notatbøker",
+    "laerer": "For lærere"
+  },
+  "skjul_mapper": ["data"]
+}

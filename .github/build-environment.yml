@@ -1,0 +1,13 @@
+# Verktøyene GitHub Actions bruker for å bygge nettsiden.
+# Disse er ikke det elevene får. Elevenes pakker står i environment.yml.
+name: build-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - jupyter_server
+  - pip:
+    - jupyterlite-core==0.8.8
+    - jupyterlite-xeus==7.1.2
+    - notebook>=7.5,<8
