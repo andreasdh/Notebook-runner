@@ -40,10 +40,10 @@ jobs:
       - name: Vis hvor mye elevene må laste ned
         shell: bash -l {0}
         run: |
-          echo "Totalt:"
-          du -sh dist
+          echo "Python og pakkene som lastes ned når en notatbok åpnes første gang:"
+          du -shc dist/xeus/*/kernel_packages dist/xeus/*/bin | tail -1
           echo "Største pakker:"
-          find dist/xeus -type f -size +500k -exec du -h {} + | sort -h | tail -20
+          find dist/xeus -type f -size +500k -exec du -h {} + | sort -h | tail -15
 
       - name: Last opp nettsiden
         uses: actions/upload-pages-artifact@v3
